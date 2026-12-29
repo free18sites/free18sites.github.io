@@ -25,10 +25,18 @@
   }
 
   var total = cfg.categories.reduce(function (n, c) { return n + c.sites.length; }, 0);
+  // A personal page (made by build.js) names its account on <html data-page="...">.
+  var page = document.documentElement.dataset.page || "";
+  var accounts = cfg.linkAccounts
+    .filter(function (a) { return !page || a.page === page; })
+    .map(function (a) { return a.handle; });
+  var single = accounts.length === 1;
+  var postKey = page ? "post_" + page : "post";
   var ageDone = false, postDone = false, unlocked = false;
 
   document.querySelectorAll("[data-count]").forEach(function (n) { n.textContent = total; });
-  cfg.linkAccounts.forEach(function (a) {
+  if (single) $("postHelp").textContent = "Any post by this account will do. On the post, tap share, then copy link.";
+  accounts.forEach(function (a) {
     var link = el("a", "", "@" + a), li = el("li");
     link.href = "https://x.com/" + a; link.target = "_blank"; link.rel = "noopener";
     li.append(link);
@@ -158,13 +166,13 @@
   var ERRORS = {
     empty: "Paste a post link first.",
     short: "Short t.co links hide the account. Open the post and copy its full link.",
-    account: "That post is from a different account. Use a post by one of the accounts listed above.",
+    account: "That post is from a different account. " + (single ? "Use a post by @" + accounts[0] + "." : "Use a post by one of the accounts listed above."),
     profile: "That link goes to a profile. Open one of the posts and copy that link.",
-    invalid: "That isn’t a post link from X. It should look like x.com/" + cfg.linkAccounts[0] + "/status/…"
+    invalid: "That isn’t a post link from X. It should look like x.com/" + accounts[0] + "/status/…"
   };
   function finishPost(value) {
     postDone = true;
-    store.set("post", value);
+    store.set(postKey, value);
     $("postInput").value = value;
     $("postInput").disabled = true;
     $("postInput").removeAttribute("aria-invalid");
@@ -177,7 +185,7 @@
   function verify() {
     if (postDone) return;
     var value = $("postInput").value.trim();
-    var result = window.checkPostLink(value, cfg.linkAccounts);
+    var result = window.checkPostLink(value, accounts);
     if (result.ok) { finishPost(value); refresh(); return; }
     $("postInput").setAttribute("aria-invalid", "true");
     setMsg($("verifyMsg"), ERRORS[result.reason], "error");
@@ -204,8 +212,8 @@
 
   renderList();
   if (store.get("age") === "1") finishAge();
-  var saved = store.get("post");
-  if (saved && window.checkPostLink(saved, cfg.linkAccounts).ok) finishPost(saved);
+  var saved = store.get(postKey);
+  if (saved && window.checkPostLink(saved, accounts).ok) finishPost(saved);
   back();
   refresh();
 })();

@@ -4,7 +4,7 @@ const assert = require("node:assert");
 const check = require("../xlink.js");
 global.window = {};
 require("../config.js");
-const accounts = window.CONFIG.linkAccounts;
+const accounts = window.CONFIG.linkAccounts.map((a) => a.handle);
 const run = (s) => check(s, accounts);
 const P = "/status/1234567890123456789";
 
@@ -52,3 +52,14 @@ for (const [s, reason] of [
   ["https://x.com//imarun_chauhan" + P, "invalid"],
   ["https://x.com/", "invalid"], ["hello", "invalid"], ["https://", "invalid"],
 ]) test("rejects " + JSON.stringify(s), () => assert.deepEqual(run(s), { ok: false, reason }));
+
+test("every account's page exists and is up to date with index.html", () => {
+  const fs = require("node:fs"), path = require("node:path");
+  const read = (...p) => fs.readFileSync(path.join(__dirname, "..", ...p), "utf8").replace(/\r/g, "");
+  const body = (s) => s.slice(s.indexOf("<body>")).replaceAll('"../', '"./');
+  for (const { page } of window.CONFIG.linkAccounts) {
+    const html = read(page, "index.html");
+    assert.ok(html.includes(`data-page="${page}"`));
+    assert.equal(body(html), body(read("index.html")));
+  }
+});

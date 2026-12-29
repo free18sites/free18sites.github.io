@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="rating" content="RTA-5042-1996-1400-1577-RTA">
+<title>Page not found</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/config.js"></script>
+<script>
+  // /Arun or /imarun_chauhan (any upper/lower case) goes to /arun/.
+  var name = location.pathname.split("/")[1].replace(/^@/, "").toLowerCase();
+  var match = window.CONFIG.linkAccounts.filter(function (a) {
+    return a.page === name || a.handle.toLowerCase() === name;
+  })[0];
+  if (match) location.replace("/" + match.page + "/");
+</script>
+</head>
+<body>
+<main class="wrap">
+  <h1 class="headline">Page not found</h1>
+  <p class="subline">There’s nothing at this address.</p>
+  <a class="btn red" href="/">Go to the main page</a>
+</main>
+</body>
+</html>

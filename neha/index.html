@@ -1,0 +1,71 @@
+<!doctype html>
+<!-- Made by build.js. Edit ../index.html instead. -->
+<html lang="en" data-page="neha">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<!-- Standard label that parental-control software uses to block adult pages -->
+<meta name="rating" content="RTA-5042-1996-1400-1577-RTA">
+<meta name="description" content="A free list of adult sites. For adults aged 18 and over only.">
+<title>The Late List · 18+</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main class="wrap">
+  <a class="promo" id="promo" target="_blank" rel="noopener sponsored" hidden></a>
+  <p class="promo-tagline" id="promoTagline" hidden></p>
+
+  <div class="top">
+    <div class="badge" aria-hidden="true">18+</div>
+    <p class="kicker">The Late List · Adults only</p>
+  </div>
+  <h1 class="headline"><span data-count></span> adult sites. <span class="accent">All free.</span></h1>
+  <p class="subline">Nothing to pay, and most let you browse without signing up.</p>
+
+  <section class="unlock-box" aria-labelledby="unlockTitle">
+    <div class="unlock-head">
+      <h2 id="unlockTitle">Open the full list</h2>
+      <span class="progress" id="progressText" aria-live="polite"></span>
+    </div>
+    <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+
+    <div class="step" id="stepAge">
+      <p class="step-label"><span class="step-num">01</span><span>Your age</span><span class="step-check" hidden aria-hidden="true">✓</span></p>
+      <button class="btn red big" id="ageBtn" type="button">I’m 18 or older</button>
+    </div>
+
+    <div class="step" id="stepPost">
+      <p class="step-label"><span class="step-num">02</span><span>Add a post link from X</span><span class="step-check" hidden aria-hidden="true">✓</span></p>
+      <p class="helper" id="postHelp">Any post by one of these accounts will do. On the post, tap share, then copy link.</p>
+      <ul class="accounts" id="accountList" aria-label="Accepted accounts"></ul>
+      <label class="sr-only" for="postInput">Post link from X</label>
+      <input class="post-input" id="postInput" type="text" inputmode="url" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="https://x.com/…/status/…" aria-describedby="postHelp verifyMsg">
+      <button class="btn red big" id="verifyBtn" type="button">Check link</button>
+      <p class="msg" id="verifyMsg" role="status" aria-live="polite"></p>
+    </div>
+
+    <div id="followSteps"></div>
+  </section>
+
+  <p class="legal">For adults only. Please leave if you are under 18 or adult content isn’t legal where you are.</p>
+  <p class="note"><b>We don’t ask for your email, a password or a card.</b> Your progress is saved in this browser only. Some sites on the list may check your age or be blocked in your region. Leave any site that asks for more than you want to share.</p>
+
+  <div class="section-head" id="listHead">
+    <h2><span data-count></span> sites</h2>
+    <span class="state" id="listState">Locked 🔒</span>
+  </div>
+  <div id="listBox"></div>
+
+  <section class="safety" id="safetyBox" hidden>
+    <h2>Before you click</h2>
+    <p>Run an <b>ad blocker</b> such as uBlock Origin, use a private window, and <b>don’t type card details into a pop-up</b>. These sites are run by other people, and we have no control over them.</p>
+  </section>
+  <noscript><p class="note">This page needs JavaScript turned on.</p></noscript>
+</main>
+<script src="../config.js"></script>
+<script src="../xlink.js"></script>
+<script src="../app.js"></script>
+</body>
+</html>
