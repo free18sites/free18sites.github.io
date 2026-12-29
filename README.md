@@ -4,7 +4,7 @@ A static, adults-only link list. Visitors confirm their age, paste an X post lin
 from an accepted account, and open the profiles they're asked to follow.
 
 - Edit accounts, sites and the optional top button in `config.js`.
-- Each account has its own page, such as `/arun`, where only that account's posts count.
+- Each account has its own page, such as `/1`, where only that account's posts count.
   After changing any file, run `node build.js` and commit the result.
 - Run locally: `python -m http.server 8000`, then open http://localhost:8000
 - Test the link check: `node --test`

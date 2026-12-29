@@ -1,21 +1,22 @@
 /* Everything you are likely to edit lives here. */
 window.CONFIG = {
   // Post links are accepted from these X accounts only (upper/lower case doesn't matter).
-  // "page" is each account's own address, e.g. free18sites.github.io/arun, where only
-  // that account's posts count. After changing this list, run: node build.js
+  // "page" is each account's own address, e.g. free18sites.github.io/1, where only
+  // that account's posts count. Add new accounts at the end with the next number, so
+  // links people already shared keep working. After changing this list, run: node build.js
   linkAccounts: [
-    { page: "arun", handle: "imarun_chauhan" },
-    { page: "krishna", handle: "Krishnasagrawal" },
-    { page: "shraddha", handle: "BharukaShraddha" },
-    { page: "vaidehi", handle: "Ai_Vaidehi" },
-    { page: "aastha", handle: "aastha_mhaske" },
-    { page: "dkare", handle: "dkare1009" },
-    { page: "khushabu", handle: "khushabu_27" },
-    { page: "yash", handle: "_Ai_Yash_" },
-    { page: "neha", handle: "Neha_Singh_Ai" },
-    { page: "anamika", handle: "AI_Anamika" },
-    { page: "eliana", handle: "eliana_usa" },
-    { page: "sachin", handle: "SachinKumar_76" }
+    { page: "1", handle: "imarun_chauhan" },
+    { page: "2", handle: "Krishnasagrawal" },
+    { page: "3", handle: "BharukaShraddha" },
+    { page: "4", handle: "Ai_Vaidehi" },
+    { page: "5", handle: "aastha_mhaske" },
+    { page: "6", handle: "dkare1009" },
+    { page: "7", handle: "khushabu_27" },
+    { page: "8", handle: "_Ai_Yash_" },
+    { page: "9", handle: "Neha_Singh_Ai" },
+    { page: "10", handle: "AI_Anamika" },
+    { page: "11", handle: "eliana_usa" },
+    { page: "12", handle: "SachinKumar_76" }
   ],
 
   // Each account here adds one "Follow" step. Use [] for no follow steps.

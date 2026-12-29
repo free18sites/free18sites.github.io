@@ -1,4 +1,4 @@
-// Writes one page per account (arun/index.html, ...) from index.html.
+// Writes one page per account (1/index.html, ...) from index.html.
 // Run it after any change, before committing: node build.js
 const fs = require("node:fs");
 const path = require("node:path");
