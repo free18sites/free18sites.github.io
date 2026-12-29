@@ -1,10 +1,20 @@
-// Writes one page per account (arun/index.html, ...) from index.html. Run: node build.js
+// Writes one page per account (arun/index.html, ...) from index.html.
+// Run it after any change, before committing: node build.js
 const fs = require("node:fs");
 const path = require("node:path");
 global.window = {};
 require("./config.js");
 
-const source = fs.readFileSync(path.join(__dirname, "index.html"), "utf8");
+// Add a version to each script and style link, so browsers never mix old cached files with new pages.
+const read = (f) => fs.readFileSync(path.join(__dirname, f), "utf8").replace(/\r/g, "");
+const version = (f) => require("node:crypto").createHash("sha256").update(read(f)).digest("hex").slice(0, 8);
+for (const f of ["index.html", "404.html"]) {
+  fs.writeFileSync(path.join(__dirname, f), read(f).replace(
+    /"(\.?\/)(style\.css|config\.js|xlink\.js|app\.js)(\?v=\w+)?"/g,
+    (_, dir, file) => `"${dir}${file}?v=${version(file)}"`));
+}
+
+const source = read("index.html");
 const pages = window.CONFIG.linkAccounts.map((a) => a.page);
 if (new Set(pages).size !== pages.length) throw new Error("Two accounts share the same page name");
 
