@@ -10,12 +10,12 @@ const read = (f) => fs.readFileSync(path.join(__dirname, f), "utf8").replace(/\r
 const version = (f) => require("node:crypto").createHash("sha256").update(read(f)).digest("hex").slice(0, 8);
 for (const f of ["index.html", "404.html"]) {
   fs.writeFileSync(path.join(__dirname, f), read(f).replace(
-    /"(\.?\/)(style\.css|config\.js|xlink\.js|app\.js)(\?v=\w+)?"/g,
+    /"(\.?\/)(style\.css|config\.js|app\.js)(\?v=\w+)?"/g,
     (_, dir, file) => `"${dir}${file}?v=${version(file)}"`));
 }
 
 const source = read("index.html");
-const pages = window.CONFIG.linkAccounts.map((a) => a.page);
+const pages = window.CONFIG.accounts.map((a) => a.page);
 if (new Set(pages).size !== pages.length) throw new Error("Two accounts share the same page name");
 
 for (const page of pages) {

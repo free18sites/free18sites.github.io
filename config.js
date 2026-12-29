@@ -1,10 +1,9 @@
 /* Everything you are likely to edit lives here. */
 window.CONFIG = {
-  // Post links are accepted from these X accounts only (upper/lower case doesn't matter).
-  // "page" is each account's own address, e.g. free18sites.github.io/1, where only
-  // that account's posts count. Add new accounts at the end with the next number, so
-  // links people already shared keep working. After changing this list, run: node build.js
-  linkAccounts: [
+  // Each account gets its own address, e.g. free18sites.github.io/1, with an optional
+  // follow button. Add new accounts at the end with the next number, so links people
+  // already shared keep working. After changing this list, run: node build.js
+  accounts: [
     { page: "1", handle: "imarun_chauhan" },
     { page: "2", handle: "Krishnasagrawal" },
     { page: "3", handle: "BharukaShraddha" },
@@ -19,11 +18,8 @@ window.CONFIG = {
     { page: "12", handle: "SachinKumar_76" }
   ],
 
-  // Each account here adds one "Follow" step. Use [] for no follow steps.
-  followAccounts: ["imarun_chauhan", "Krishnasagrawal"],
-
-  // How long someone must be away before a follow step counts.
-  minAwaySeconds: 9,
+  // Optional follow buttons on the main page. Use [] for none.
+  mainPageFollow: ["imarun_chauhan", "Krishnasagrawal"],
 
   // Optional button at the top. Leave url empty to hide it.
   promo: { text: "", tagline: "", url: "" },

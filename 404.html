@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="rating" content="RTA-5042-1996-1400-1577-RTA">
 <title>Page not found</title>
-<link rel="stylesheet" href="/style.css?v=aaae679d">
-<script src="/config.js?v=28f3b0de"></script>
+<link rel="stylesheet" href="/style.css?v=bdf9664a">
+<script src="/config.js?v=b6ea292d"></script>
 <script>
   // /imarun_chauhan (any upper/lower case) goes to /1/.
   var name = location.pathname.split("/")[1].replace(/^@/, "").toLowerCase();
-  var match = window.CONFIG.linkAccounts.filter(function (a) {
+  var match = window.CONFIG.accounts.filter(function (a) {
     return a.page === name || a.handle.toLowerCase() === name;
   })[0];
   if (match) location.replace("/" + match.page + "/");
